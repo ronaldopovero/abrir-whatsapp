@@ -1,10 +1,35 @@
 <!doctype html>
 <html>
-<head><meta charset="utf-8"><title>Abrir WhatsApp</title></head>
-<body>
-<script>
-  window.location.href = "whatsapp:";
-  setTimeout(() => window.location.href = "https://web.whatsapp.com/", 800);
-</script>
+<head>
+  <meta charset="utf-8">
+  <title>Abrir WhatsApp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="font-family:system-ui; padding:20px;">
+  <h3>Abrindo o WhatsApp…</h3>
+  <p>Se não abrir automaticamente, clique no botão:</p>
+  <button onclick="openWA()" style="font-size:18px;padding:12px 16px;cursor:pointer;">
+    Abrir WhatsApp
+  </button>
+
+  <script>
+    function openWA(){
+      // tenta abrir o app
+      window.location.href = "whatsapp:";
+
+      // tenta “sumir” rápido (nem sempre o navegador permite fechar)
+      setTimeout(() => {
+        try { window.close(); } catch(e) {}
+      }, 350);
+
+      // fallback para não ficar preso
+      setTimeout(() => {
+        window.location.href = "https://web.whatsapp.com/";
+      }, 1200);
+    }
+
+    // tentativa automática no carregamento
+    openWA();
+  </script>
 </body>
 </html>
